@@ -3,15 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --port 3001",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "start": "next start --port 3001",
+    "lint": "eslint",
+    "hash-password": "node --experimental-strip-types scripts/hash-password.mts",
+    "seed": "node --experimental-strip-types scripts/seed.mts"
   },
   "dependencies": {
+    "@google/genai": "^2.17.1",
+    "cloudinary": "^2.10.0",
+    "jose": "^6.2.9",
+    "mongodb": "^7.5.0",
     "next": "16.3.1",
     "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "react-dom": "19.2.8",
+    "zod": "^4.4.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

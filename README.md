@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sonia Zari — Admin
 
-## Getting Started
+Content backend for the [storefront](../sonia-zari-boutique). Next 16, MongoDB
+Atlas, Cloudinary. The storefront reads the same Atlas database directly; this
+app is the only thing that writes to it.
 
-First, run the development server:
+## Setup
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.local.example .env.local
+openssl rand -base64 48                    # → SESSION_SECRET
+npm run hash-password -- "your-password"   # → ADMIN_PASSWORD_HASH
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then fill in `MONGODB_URI` (Atlas → Connect → Drivers) and the three
+`CLOUDINARY_*` values (Cloudinary dashboard → Product Environment Credentials).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Migrate the storefront's original static content into Atlas:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run seed -- --dry-run   # validate against schemas.ts, writes nothing
+npm run seed                # upsert; existing documents are left alone
+npm run seed -- --force     # overwrite existing documents too
+```
 
-## Learn More
+```bash
+npm run dev                 # http://localhost:3001
+```
 
-To learn more about Next.js, take a look at the following resources:
+The overview page shows which of the four setup steps are still outstanding.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How it fits together
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+admin (this repo) ──writes──┐
+                            ▼
+                   MongoDB Atlas (M0)
+                            ▲
+storefront ────────reads────┘
 
-## Deploy on Vercel
+admin ──POST /api/revalidate?secret=…──▶ storefront   (on-demand ISR refresh)
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Images are uploaded to Cloudinary and referenced by `public_id`. Every
+storefront size is derived from that one master by URL (`f_auto,q_auto,w_…`),
+so Cloudinary's edge does the encoding rather than Next's optimizer.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`src/lib/schemas.ts` is the contract between the two repos — the storefront
+keeps an identical copy. Change one, change both.
+
+## Image pipeline
+
+`IMAGE_PIPELINE` in `.env.local`:
+
+- `passthrough` (current) — the photo uploads to Cloudinary unchanged.
+- `gemini` — reserved for the planned step that places the dress on a
+  consistent peachy statue before upload. Not implemented yet; setting it today
+  falls back to passthrough and says so in the response.
+
+## Auth
+
+One password, hashed with SHA-256 salted by `SESSION_SECRET`, checked against
+`ADMIN_PASSWORD_HASH`. Sessions are signed JWTs in an httpOnly cookie, verified
+in `src/proxy.ts` before any route renders.
+
+> `proxy.ts`, not `middleware.ts` — Next 16 deprecated the old filename and its
+> export name.
