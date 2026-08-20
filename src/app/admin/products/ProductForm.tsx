@@ -105,7 +105,7 @@ export default function ProductForm({
         <Button onClick={() => router.push("/admin/products")}>Back</Button>
       </PageHeader>
 
-      <div className="space-y-5">
+      <div className="max-w-3xl space-y-5">
         <Card title="Basics">
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
@@ -263,7 +263,7 @@ function ColorList({
 }) {
   return (
     <div>
-      <p className="text-[0.8rem] font-medium text-stone-700">Colours</p>
+      <p className="text-[0.8rem] font-medium text-ink">Colours</p>
       <ul className="mt-1.5 space-y-1.5">
         {values.map((c, i) => (
           <li key={i} className="flex items-center gap-2">
@@ -278,7 +278,7 @@ function ColorList({
                 )
               }
               aria-label={`Colour for ${c.name || "swatch"}`}
-              className="h-9 w-11 shrink-0 cursor-pointer rounded-md border border-stone-300 bg-white p-0.5"
+              className="h-9 w-11 shrink-0 cursor-pointer rounded-md border border-line bg-white p-0.5"
             />
             <input
               value={c.name}
@@ -290,7 +290,7 @@ function ColorList({
                   ),
                 )
               }
-              className="min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm outline-none focus:border-amber-600"
+              className="min-w-0 flex-1 rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-gold"
             />
             <input
               value={c.hex}
@@ -302,7 +302,7 @@ function ColorList({
                   ),
                 )
               }
-              className="w-28 shrink-0 rounded-lg border border-stone-300 px-3 py-2 font-mono text-[0.8rem] outline-none focus:border-amber-600"
+              className="w-28 shrink-0 rounded-lg border border-line px-3 py-2 font-mono text-[0.8rem] outline-none focus:border-gold"
             />
             <Button
               size="sm"

@@ -7,10 +7,10 @@ import LoginForm from "./LoginForm";
  */
 export default function LoginPage() {
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-stone-100 px-6">
+    <main className="flex min-h-dvh items-center justify-center bg-ivory-deep px-6">
       <Suspense
         fallback={
-          <div className="h-[22rem] w-full max-w-sm animate-pulse rounded-xl border border-stone-200 bg-white" />
+          <div className="h-[22rem] w-full max-w-sm animate-pulse rounded-xl border border-line bg-white" />
         }
       >
         <LoginForm />

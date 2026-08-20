@@ -51,7 +51,7 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
         description="Used by the header, footer, contact page and every WhatsApp link."
       />
 
-      <div className="space-y-5">
+      <div className="max-w-3xl space-y-5">
         <Card title="Identity">
           <div className="grid gap-4 sm:grid-cols-2">
             <Input
@@ -161,7 +161,7 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
                       ),
                     )
                   }
-                  className="min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm outline-none focus:border-amber-600"
+                  className="min-w-0 flex-1 rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-gold"
                 />
                 <input
                   value={h.time}
@@ -174,7 +174,7 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
                       ),
                     )
                   }
-                  className="min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm outline-none focus:border-amber-600"
+                  className="min-w-0 flex-1 rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-gold"
                 />
                 <Button
                   size="sm"
@@ -211,7 +211,7 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
                       ),
                     )
                   }
-                  className="w-32 shrink-0 rounded-lg border border-stone-300 px-3 py-2 text-sm outline-none focus:border-amber-600"
+                  className="w-32 shrink-0 rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-gold"
                 />
                 <input
                   value={s.href}
@@ -224,7 +224,7 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
                       ),
                     )
                   }
-                  className="min-w-0 flex-1 rounded-lg border border-stone-300 px-3 py-2 text-sm outline-none focus:border-amber-600"
+                  className="min-w-0 flex-1 rounded-lg border border-line px-3 py-2 text-sm outline-none focus:border-gold"
                 />
                 <Button
                   size="sm"

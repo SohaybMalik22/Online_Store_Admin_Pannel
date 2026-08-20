@@ -101,8 +101,33 @@ export async function deleteProduct(id: string) {
 export async function saveCategory(id: string | null, raw: unknown) {
   return save(COLLECTIONS.categories, categoryInput, id, raw, [
     "/admin/categories",
+    "/admin",
     "/",
   ]);
+}
+
+/**
+ * Refuses while products still point at the slug. Deleting anyway would leave
+ * them filed under a collection that no longer exists — invisible on the
+ * storefront and hard to find in the admin.
+ */
+export async function deleteCategory(id: string): Promise<ActionResult> {
+  const category = await repo.getById<{ slug: string; name: string }>(
+    COLLECTIONS.categories,
+    id,
+  );
+  if (!category) return { ok: false, error: "That category no longer exists" };
+
+  const inUse = await repo.countWhere(COLLECTIONS.products, {
+    category: category.slug,
+  });
+  if (inUse > 0) {
+    return {
+      ok: false,
+      error: `${inUse} product${inUse === 1 ? "" : "s"} still in "${category.name}" — move them to another collection first`,
+    };
+  }
+  return destroy(COLLECTIONS.categories, id, ["/admin/categories", "/admin", "/"]);
 }
 
 /* ------------------------------------------------------------ hero slides */

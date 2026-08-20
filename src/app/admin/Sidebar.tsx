@@ -45,7 +45,7 @@ export default function Sidebar() {
         className={`block rounded-md px-3 py-[0.4rem] text-[0.85rem] transition-colors ${
           active
             ? "bg-white/10 font-medium text-white"
-            : "text-stone-400 hover:bg-white/5 hover:text-stone-100"
+            : "text-ink-soft/60 hover:bg-white/5 hover:text-ivory"
         }`}
       >
         {label}
@@ -54,13 +54,13 @@ export default function Sidebar() {
   };
 
   return (
-    <aside className="flex w-full shrink-0 flex-col bg-stone-900 lg:h-dvh lg:w-60 lg:sticky lg:top-0">
+    <aside className="flex w-full shrink-0 flex-col bg-ink lg:h-dvh lg:w-60 lg:sticky lg:top-0">
       <div className="px-5 pb-4 pt-5">
         <Link href="/admin" className="block">
           <span className="block text-[0.95rem] font-semibold tracking-[0.16em] text-white">
             SONIA ZARI
           </span>
-          <span className="mt-0.5 block text-[0.6rem] uppercase tracking-[0.2em] text-amber-500">
+          <span className="mt-0.5 block text-[0.6rem] uppercase tracking-[0.2em] text-gold">
             Admin
           </span>
         </Link>
@@ -70,7 +70,7 @@ export default function Sidebar() {
         <div>{link("/admin", "Overview")}</div>
         {GROUPS.map((g) => (
           <div key={g.label}>
-            <p className="px-3 pb-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-stone-500">
+            <p className="px-3 pb-1.5 text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-ink-soft">
               {g.label}
             </p>
             <div className="space-y-0.5">
@@ -85,7 +85,7 @@ export default function Sidebar() {
           href={process.env.NEXT_PUBLIC_STOREFRONT_URL || "http://localhost:3000"}
           target="_blank"
           rel="noreferrer"
-          className="block rounded-md px-3 py-[0.4rem] text-[0.85rem] text-stone-400 transition-colors hover:bg-white/5 hover:text-stone-100"
+          className="block rounded-md px-3 py-[0.4rem] text-[0.85rem] text-ink-soft/60 transition-colors hover:bg-white/5 hover:text-ivory"
         >
           View storefront ↗
         </a>
@@ -97,7 +97,7 @@ export default function Sidebar() {
             await fetch("/api/auth/logout", { method: "POST" });
             router.replace("/login");
           }}
-          className="mt-0.5 block w-full rounded-md px-3 py-[0.4rem] text-left text-[0.85rem] text-stone-400 transition-colors hover:bg-white/5 hover:text-stone-100 disabled:opacity-50"
+          className="mt-0.5 block w-full rounded-md px-3 py-[0.4rem] text-left text-[0.85rem] text-ink-soft/60 transition-colors hover:bg-white/5 hover:text-ivory disabled:opacity-50"
         >
           {busy ? "Signing out…" : "Sign out"}
         </button>

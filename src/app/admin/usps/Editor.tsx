@@ -91,7 +91,7 @@ function Item({ row, onGone }: { row: Row | null; onGone?: () => void }) {
 export default function Editor({ rows }: { rows: Row[] }) {
   const [adding, setAdding] = useState(false);
   return (
-    <div className="space-y-4">
+    <div className="max-w-3xl space-y-4">
       {rows.map((r) => (
         <Item key={r._id} row={r} />
       ))}

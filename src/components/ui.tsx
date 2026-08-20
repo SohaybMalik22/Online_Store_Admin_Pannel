@@ -19,17 +19,17 @@ export function PageHeader({
     <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
       <div>
         <div className="flex items-center gap-2.5">
-          <h1 className="text-[1.65rem] font-semibold tracking-tight text-stone-900">
+          <h1 className="font-display text-[1.75rem] font-medium tracking-tight text-ink">
             {title}
           </h1>
           {count !== undefined && (
-            <span className="rounded-full bg-stone-200/80 px-2.5 py-0.5 text-xs font-semibold tabular-nums text-stone-600">
+            <span className="rounded-full bg-ivory-deep px-2.5 py-0.5 text-xs font-semibold tabular-nums text-ink-soft">
               {count}
             </span>
           )}
         </div>
         {description && (
-          <p className="mt-1 text-sm text-stone-500">{description}</p>
+          <p className="mt-1 text-sm text-ink-soft">{description}</p>
         )}
       </div>
       {children && <div className="flex items-center gap-2">{children}</div>}
@@ -50,15 +50,15 @@ export function Card({
 }) {
   return (
     <section
-      className={`rounded-xl border border-stone-200/90 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04)] ${className}`}
+      className={`rounded-xl border border-line bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04)] ${className}`}
     >
       {title && (
-        <header className="border-b border-stone-100 px-5 py-3.5">
-          <h2 className="text-[0.8rem] font-semibold uppercase tracking-[0.09em] text-stone-500">
+        <header className="border-b border-line/60 px-5 py-3.5">
+          <h2 className="text-[0.8rem] font-semibold uppercase tracking-[0.09em] text-ink-soft">
             {title}
           </h2>
           {description && (
-            <p className="mt-1 text-sm text-stone-500">{description}</p>
+            <p className="mt-1 text-sm text-ink-soft">{description}</p>
           )}
         </header>
       )}
@@ -77,9 +77,9 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-dashed border-stone-300 bg-white/60 px-6 py-14 text-center">
-      <p className="text-sm font-medium text-stone-700">{title}</p>
-      {hint && <p className="mx-auto mt-1 max-w-sm text-sm text-stone-500">{hint}</p>}
+    <div className="rounded-xl border border-dashed border-line bg-white/60 px-6 py-14 text-center">
+      <p className="text-sm font-medium text-ink">{title}</p>
+      {hint && <p className="mx-auto mt-1 max-w-sm text-sm text-ink-soft">{hint}</p>}
       {action && <div className="mt-5">{action}</div>}
     </div>
   );
@@ -93,11 +93,9 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const VARIANTS: Record<string, string> = {
-  primary:
-    "bg-stone-900 text-white hover:bg-stone-800 disabled:hover:bg-stone-900",
-  secondary:
-    "border border-stone-300 bg-white text-stone-700 hover:bg-stone-50",
-  ghost: "text-stone-600 hover:bg-stone-100 hover:text-stone-900",
+  primary: "bg-wine text-ivory hover:bg-wine-deep disabled:hover:bg-wine",
+  secondary: "border border-line bg-white text-ink-soft hover:bg-ivory-deep",
+  ghost: "text-ink-soft hover:bg-ivory-deep hover:text-ink",
   danger: "border border-red-200 bg-white text-red-700 hover:bg-red-50",
 };
 
@@ -127,10 +125,10 @@ export function Badge({
   tone?: "neutral" | "gold" | "green" | "muted";
 }) {
   const tones = {
-    neutral: "bg-stone-100 text-stone-600",
-    gold: "bg-amber-100 text-amber-800",
-    green: "bg-emerald-100 text-emerald-700",
-    muted: "bg-stone-100 text-stone-400",
+    neutral: "bg-ivory-deep text-ink-soft",
+    gold: "bg-gold-soft/45 text-[#7a5f12]",
+    green: "bg-emerald-100 text-emerald-800",
+    muted: "bg-ivory-deep text-ink-soft/60",
   };
   return (
     <span
@@ -144,7 +142,7 @@ export function Badge({
 /* ------------------------------------------------------------------ fields */
 
 const INPUT =
-  "w-full rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-amber-600 focus:ring-2 focus:ring-amber-600/15 disabled:bg-stone-50";
+  "w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition-colors placeholder:text-ink-soft/50 focus:border-gold focus:ring-2 focus:ring-gold/20 disabled:bg-ivory-deep";
 
 export function Field({
   label,
@@ -163,11 +161,11 @@ export function Field({
     <div>
       <label
         htmlFor={htmlFor}
-        className="block text-[0.8rem] font-medium text-stone-700"
+        className="block text-[0.8rem] font-medium text-ink"
       >
         {label}
       </label>
-      {hint && <p className="mt-0.5 text-xs text-stone-500">{hint}</p>}
+      {hint && <p className="mt-0.5 text-xs text-ink-soft">{hint}</p>}
       <div className="mt-1.5">{children}</div>
       {error && (
         <p role="alert" className="mt-1 text-xs font-medium text-red-600">
@@ -255,7 +253,7 @@ export function Toggle({
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={`mt-0.5 relative h-5 w-9 shrink-0 rounded-full transition-colors ${
-          checked ? "bg-amber-600" : "bg-stone-300"
+          checked ? "bg-gold" : "bg-line"
         }`}
       >
         <span
@@ -265,8 +263,8 @@ export function Toggle({
         />
       </button>
       <span>
-        <span className="block text-sm font-medium text-stone-800">{label}</span>
-        {hint && <span className="block text-xs text-stone-500">{hint}</span>}
+        <span className="block text-sm font-medium text-ink">{label}</span>
+        {hint && <span className="block text-xs text-ink-soft">{hint}</span>}
       </span>
     </label>
   );
@@ -305,14 +303,14 @@ export function StringList({
           {values.map((v, i) => (
             <li
               key={`${v}-${i}`}
-              className="inline-flex items-center gap-1.5 rounded-md bg-stone-100 py-1 pl-2.5 pr-1 text-sm text-stone-700"
+              className="inline-flex items-center gap-1.5 rounded-md bg-ivory-deep py-1 pl-2.5 pr-1 text-sm text-ink"
             >
               {v}
               <button
                 type="button"
                 aria-label={`Remove ${v}`}
                 onClick={() => onChange(values.filter((_, n) => n !== i))}
-                className="grid h-5 w-5 place-items-center rounded text-stone-400 transition-colors hover:bg-stone-200 hover:text-stone-700"
+                className="grid h-5 w-5 place-items-center rounded text-ink-soft/60 transition-colors hover:bg-ivory-deep hover:text-ink"
               >
                 ×
               </button>
@@ -358,7 +356,7 @@ export function SaveBar({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="sticky bottom-0 z-20 -mx-6 mt-8 border-t border-stone-200 bg-white/85 px-6 py-3 backdrop-blur">
+    <div className="sticky bottom-0 z-20 -mx-6 mt-8 border-t border-line bg-white/85 px-6 py-3 backdrop-blur">
       <div className="flex flex-wrap items-center gap-3">
         <Button variant="primary" onClick={onSave} disabled={busy || !dirty}>
           {busy ? "Saving…" : dirty ? "Save changes" : "Saved"}
@@ -376,7 +374,7 @@ export function SaveBar({
             </p>
           )}
           {!error && notice && (
-            <p className="truncate text-sm text-amber-700">{notice}</p>
+            <p className="truncate text-sm text-wine">{notice}</p>
           )}
         </div>
       </div>

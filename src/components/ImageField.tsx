@@ -52,7 +52,7 @@ function Thumb({ id, alt }: { id: string; alt: string }) {
       className="h-full w-full object-cover"
     />
   ) : (
-    <div className="grid h-full w-full place-items-center bg-stone-100 px-2 text-center text-[0.65rem] leading-tight text-stone-400">
+    <div className="grid h-full w-full place-items-center bg-ivory-deep px-2 text-center text-[0.65rem] leading-tight text-ink-soft/60">
       Set NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME to preview
     </div>
   );
@@ -103,33 +103,33 @@ export function ImageListField({
         {values.map((img, i) => (
           <li
             key={`${img.id}-${i}`}
-            className="flex gap-3 rounded-lg border border-stone-200 bg-stone-50/60 p-2.5"
+            className="flex gap-3 rounded-lg border border-line bg-ivory/70 p-2.5"
           >
-            <div className="h-24 w-20 shrink-0 overflow-hidden rounded-md bg-stone-200">
+            <div className="h-24 w-20 shrink-0 overflow-hidden rounded-md bg-ivory-deep">
               <Thumb id={img.id} alt={img.alt} />
             </div>
 
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex items-center gap-2">
                 {i === 0 && (
-                  <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-amber-800">
+                  <span className="rounded bg-gold-soft/45 px-1.5 py-0.5 text-[0.65rem] font-semibold uppercase tracking-wide text-[#7a5f12]">
                     Cover
                   </span>
                 )}
-                <code className="truncate text-[0.7rem] text-stone-400">{img.id}</code>
+                <code className="truncate text-[0.7rem] text-ink-soft/60">{img.id}</code>
               </div>
               <input
                 value={img.alt}
                 onChange={(e) => patch(i, { alt: e.target.value })}
                 placeholder="Describe the photo (for screen readers and SEO)"
-                className="w-full rounded-md border border-stone-300 bg-white px-2 py-1 text-[0.8rem] outline-none focus:border-amber-600"
+                className="w-full rounded-md border border-line bg-white px-2 py-1 text-[0.8rem] outline-none focus:border-gold"
               />
               <input
                 value={img.position}
                 onChange={(e) => patch(i, { position: e.target.value })}
                 placeholder="50% 50%"
                 title="object-position — shifts the crop so a face or neckline survives"
-                className="w-28 rounded-md border border-stone-300 bg-white px-2 py-1 text-[0.8rem] outline-none focus:border-amber-600"
+                className="w-28 rounded-md border border-line bg-white px-2 py-1 text-[0.8rem] outline-none focus:border-gold"
               />
             </div>
 
@@ -176,7 +176,7 @@ export function ImageListField({
           {busy ? "Uploading…" : "Upload photos"}
         </Button>
         {values.length === 0 && (
-          <span className="text-xs text-stone-500">
+          <span className="text-xs text-ink-soft">
             The first image is used as the cover.
           </span>
         )}
@@ -188,7 +188,7 @@ export function ImageListField({
         </p>
       )}
       {note && (
-        <p className="mt-2 rounded-md bg-amber-50 px-2.5 py-1.5 text-xs text-amber-800">
+        <p className="mt-2 rounded-md bg-gold-soft/25 px-2.5 py-1.5 text-xs text-[#7a5f12]">
           {note}
         </p>
       )}
@@ -214,8 +214,8 @@ export function ImageOneField({
 
   return (
     <Field label={label} hint={hint}>
-      <div className="flex gap-3 rounded-lg border border-stone-200 bg-stone-50/60 p-2.5">
-        <div className="h-28 w-24 shrink-0 overflow-hidden rounded-md bg-stone-200">
+      <div className="flex gap-3 rounded-lg border border-line bg-ivory/70 p-2.5">
+        <div className="h-28 w-24 shrink-0 overflow-hidden rounded-md bg-ivory-deep">
           <Thumb id={value.id} alt={value.alt} />
         </div>
         <div className="min-w-0 flex-1 space-y-1.5">
@@ -223,14 +223,14 @@ export function ImageOneField({
             value={value.alt}
             onChange={(e) => onChange({ ...value, alt: e.target.value })}
             placeholder="Describe the photo"
-            className="w-full rounded-md border border-stone-300 bg-white px-2 py-1 text-[0.8rem] outline-none focus:border-amber-600"
+            className="w-full rounded-md border border-line bg-white px-2 py-1 text-[0.8rem] outline-none focus:border-gold"
           />
           <input
             value={value.position}
             onChange={(e) => onChange({ ...value, position: e.target.value })}
             placeholder="50% 50%"
             title="object-position — shifts the crop"
-            className="w-28 rounded-md border border-stone-300 bg-white px-2 py-1 text-[0.8rem] outline-none focus:border-amber-600"
+            className="w-28 rounded-md border border-line bg-white px-2 py-1 text-[0.8rem] outline-none focus:border-gold"
           />
           <div className="flex items-center gap-2 pt-0.5">
             <input
@@ -249,7 +249,7 @@ export function ImageOneField({
             <Button size="sm" onClick={() => input.current?.click()} disabled={busy}>
               {busy ? "Uploading…" : value.id ? "Replace" : "Upload"}
             </Button>
-            <code className="truncate text-[0.7rem] text-stone-400">{value.id}</code>
+            <code className="truncate text-[0.7rem] text-ink-soft/60">{value.id}</code>
           </div>
         </div>
       </div>

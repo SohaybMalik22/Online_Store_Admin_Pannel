@@ -12,10 +12,13 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-dvh bg-stone-100 text-stone-900 lg:flex">
+    <div className="min-h-dvh bg-ivory-deep text-ink lg:flex">
       <Sidebar />
-      <main className="min-w-0 flex-1 px-6 py-7 lg:px-9">
-        <div className="mx-auto max-w-4xl">{children}</div>
+      <main className="min-w-0 flex-1 px-5 py-7 sm:px-7 xl:px-10">
+        {/* Wide enough for the dashboard's tables and card grids. Editor pages
+            constrain their own card stacks, since full-width text inputs are
+            unpleasant to read. */}
+        <div className="mx-auto max-w-[1500px]">{children}</div>
       </main>
     </div>
   );

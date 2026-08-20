@@ -43,16 +43,16 @@ export default function ReorderList({ slides }: { slides: Slide[] }) {
 
   return (
     <>
-      <ul className="overflow-hidden rounded-xl border border-stone-200/90 bg-white shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+      <ul className="overflow-hidden rounded-xl border border-line bg-white ">
         {items.map((s, i) => (
           <li
             key={s._id}
-            className="flex items-center gap-4 border-b border-stone-100 px-4 py-3 last:border-0"
+            className="flex items-center gap-4 border-b border-line/60 px-4 py-3 last:border-0"
           >
-            <span className="w-5 shrink-0 text-center text-sm font-semibold tabular-nums text-stone-400">
+            <span className="w-5 shrink-0 text-center text-sm font-semibold tabular-nums text-ink-soft/60">
               {i + 1}
             </span>
-            <div className="h-12 w-20 shrink-0 overflow-hidden rounded-md bg-stone-200">
+            <div className="h-12 w-20 shrink-0 overflow-hidden rounded-md bg-ivory-deep">
               {previewUrl(s.image.id) ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -64,10 +64,10 @@ export default function ReorderList({ slides }: { slides: Slide[] }) {
               ) : null}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium text-stone-900">
+              <p className="truncate text-sm font-medium text-ink">
                 {s.title.split("\n")[0]}
               </p>
-              <p className="truncate text-xs text-stone-500">{s.eyebrow}</p>
+              <p className="truncate text-xs text-ink-soft">{s.eyebrow}</p>
             </div>
             {!s.published && <Badge tone="muted">Hidden</Badge>}
             <div className="flex shrink-0 items-center gap-1">
@@ -89,7 +89,7 @@ export default function ReorderList({ slides }: { slides: Slide[] }) {
           </li>
         ))}
       </ul>
-      {notice && <p className="mt-3 text-sm text-amber-700">{notice}</p>}
+      {notice && <p className="mt-3 text-sm text-wine">{notice}</p>}
     </>
   );
 }

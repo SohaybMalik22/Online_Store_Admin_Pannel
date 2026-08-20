@@ -25,7 +25,15 @@ export type ImageRef = z.infer<typeof imageRef>;
 
 /* ---------------------------------------------------------------- products */
 
-export const categorySlug = z.enum(["formal", "party-wear", "bridal"]);
+/**
+ * A free-form slug, not a fixed enum — the owner adds and renames collections
+ * from the admin, so hardcoding the original three would make that impossible.
+ * Products reference a category by this slug.
+ */
+export const categorySlug = z
+  .string()
+  .min(1)
+  .regex(/^[a-z0-9-]+$/, "lowercase letters, numbers and dashes only");
 export type CategorySlug = z.infer<typeof categorySlug>;
 
 export const colorSwatch = z.object({

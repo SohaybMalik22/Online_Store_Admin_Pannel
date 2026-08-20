@@ -1,26 +1,59 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ------------------------------------------------------------------
+   Same tokens as the storefront, so the admin reads as the same brand
+   rather than a generic dashboard bolted on the side.
+------------------------------------------------------------------ */
+@theme {
+  --color-ivory: #faf7f2;
+  --color-ivory-deep: #f3ede4;
+  --color-blush: #f3d9df;
+  --color-blush-soft: #faeef1;
+  --color-wine: #7b1e3a;
+  --color-wine-deep: #5a1229;
+  --color-gold: #c9a24b;
+  --color-gold-soft: #e2c988;
+  --color-ink: #2b2b2b;
+  --color-ink-soft: #6b625d;
+  --color-line: #e4dcd1;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-display: var(--font-playfair), "Times New Roman", serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-wine);
+  color: var(--color-ivory);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-ivory-deep);
+}
+::-webkit-scrollbar-thumb {
+  background: #d8ccbb;
+  border-radius: 99px;
+  border: 2px solid var(--color-ivory-deep);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-gold);
+}
+
+/* Small caps label used for table headers and section eyebrows. */
+.eyebrow {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
 }

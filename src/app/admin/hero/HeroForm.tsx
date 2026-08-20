@@ -87,7 +87,7 @@ export default function HeroForm({
         <Button onClick={() => router.push("/admin/hero")}>Back</Button>
       </PageHeader>
 
-      <div className="space-y-5">
+      <div className="max-w-3xl space-y-5">
         <Card title="Photo">
           <ImageOneField
             label=""

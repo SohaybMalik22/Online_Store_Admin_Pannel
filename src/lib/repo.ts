@@ -113,6 +113,14 @@ export async function reorder(collection: string, ids: string[]): Promise<void> 
   );
 }
 
+export async function countWhere(
+  collection: string,
+  filter: Filter<Record<string, unknown>>,
+): Promise<number> {
+  const db = await getDb();
+  return db.collection(collection).countDocuments(filter);
+}
+
 export async function slugTaken(
   collection: string,
   slug: string,

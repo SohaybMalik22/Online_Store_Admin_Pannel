@@ -43,7 +43,7 @@ export default function PageCopyForm({ initial }: { initial: PageContentInput })
     <>
       <PageHeader title="About page" description="/about" />
 
-      <div className="space-y-5">
+      <div className="max-w-3xl space-y-5">
         <Card title="Header">
           <div className="space-y-4">
             <div className="grid gap-4 sm:grid-cols-2">
@@ -79,7 +79,7 @@ export default function PageCopyForm({ initial }: { initial: PageContentInput })
         <Card title="Sections" description="Each block is a heading with prose under it.">
           <ul className="space-y-4">
             {form.blocks.map((b, i) => (
-              <li key={i} className="rounded-lg border border-stone-200 bg-stone-50/60 p-3.5">
+              <li key={i} className="rounded-lg border border-line bg-ivory/70 p-3.5">
                 <div className="space-y-3">
                   <Input
                     label="Heading"
@@ -149,8 +149,8 @@ export default function PageCopyForm({ initial }: { initial: PageContentInput })
                               ),
                             )
                           }
-                          className={`w-full rounded-md border border-stone-300 px-2 py-1.5 text-sm outline-none focus:border-amber-600 ${
-                            r === 0 ? "bg-stone-100 font-medium" : "bg-white"
+                          className={`w-full rounded-md border border-line px-2 py-1.5 text-sm outline-none focus:border-gold ${
+                            r === 0 ? "bg-ivory-deep font-medium" : "bg-white"
                           }`}
                         />
                       </td>

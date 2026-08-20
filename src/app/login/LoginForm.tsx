@@ -39,17 +39,17 @@ export default function LoginForm() {
   return (
     <form
       onSubmit={submit}
-      className="w-full max-w-sm rounded-xl border border-stone-200 bg-white p-8 shadow-sm"
+      className="w-full max-w-sm rounded-xl border border-line bg-white p-8 shadow-sm"
     >
-      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-700">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-wine">
         Sonia Zari
       </p>
-      <h1 className="mt-2 text-2xl font-semibold text-stone-900">Admin</h1>
-      <p className="mt-1 text-sm text-stone-500">
+      <h1 className="mt-2 text-2xl font-semibold text-ink">Admin</h1>
+      <p className="mt-1 text-sm text-ink-soft">
         Sign in to manage the storefront.
       </p>
 
-      <label htmlFor="password" className="mt-7 block text-sm font-medium text-stone-700">
+      <label htmlFor="password" className="mt-7 block text-sm font-medium text-ink">
         Password
       </label>
       <input
@@ -59,7 +59,7 @@ export default function LoginForm() {
         autoFocus
         value={password}
         onChange={(e) => setPassword(e.target.value)}
-        className="mt-1.5 w-full rounded-lg border border-stone-300 px-3 py-2.5 text-stone-900 outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-600/20"
+        className="mt-1.5 w-full rounded-lg border border-line px-3 py-2.5 text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
       />
 
       {error && (
@@ -74,7 +74,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={busy || password.length === 0}
-        className="mt-6 w-full rounded-lg bg-stone-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-800 disabled:cursor-not-allowed disabled:opacity-40"
+        className="mt-6 w-full rounded-lg bg-wine px-4 py-2.5 text-sm font-medium text-ivory transition-colors hover:bg-wine-deep disabled:cursor-not-allowed disabled:opacity-40"
       >
         {busy ? "Signing in…" : "Sign in"}
       </button>
