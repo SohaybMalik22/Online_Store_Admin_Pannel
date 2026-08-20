@@ -36,3 +36,19 @@ export function isCloudinary(ref: ImageRef | string): boolean {
   const id = typeof ref === "string" ? ref : ref.id;
   return !id.startsWith("http") && !/^\d+$/.test(id);
 }
+
+/**
+ * Preview URL for the admin UI. Uses only NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME so
+ * the same function works in a server component and in the browser — this file
+ * deliberately has no "use client", because server pages call it directly.
+ */
+export function previewUrl(id: string, width = 400): string {
+  if (!id) return "";
+  if (id.startsWith("http")) return id;
+  if (/^\d+$/.test(id)) {
+    return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${width}`;
+  }
+  const cloud = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+  if (!cloud) return "";
+  return `https://res.cloudinary.com/${cloud}/image/upload/w_${width},c_limit,f_auto,q_auto/${id}`;
+}
