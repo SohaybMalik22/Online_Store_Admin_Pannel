@@ -75,7 +75,7 @@ function StatCard({
   return (
     <Link
       href={href}
-      className="group rounded-xl border border-line bg-white p-5 transition-shadow hover:shadow-[0_4px_20px_rgb(43_43_43/0.07)]"
+      className="group rounded-xl border border-line bg-white p-4 transition-shadow hover:shadow-[0_4px_20px_rgb(43_43_43/0.07)]"
     >
       <div className="flex items-start justify-between gap-3">
         <p className="eyebrow text-ink-soft">{label}</p>
@@ -83,7 +83,7 @@ function StatCard({
           <span className="h-4 w-4">{icon}</span>
         </span>
       </div>
-      <p className="font-display mt-3 text-[2.4rem] font-medium leading-none tabular-nums text-ink">
+      <p className="font-display mt-2.5 text-[2rem] font-medium leading-none tabular-nums text-ink">
         {value}
       </p>
       {note && <p className="mt-1.5 text-xs text-ink-soft">{note}</p>}
@@ -98,7 +98,7 @@ function CategorySection({ categories }: { categories: CategoryCard[] }) {
     <section className="mt-7">
       <div className="mb-3 flex items-end justify-between gap-3">
         <div>
-          <h2 className="font-display text-[1.3rem] font-medium text-ink">
+          <h2 className="font-display text-[1.15rem] font-medium text-ink">
             Collections
           </h2>
           <p className="text-sm text-ink-soft">
@@ -116,13 +116,13 @@ function CategorySection({ categories }: { categories: CategoryCard[] }) {
         </Link>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {categories.map((c) => (
           <div
             key={c._id}
             className="overflow-hidden rounded-xl border border-line bg-white transition-shadow hover:shadow-[0_4px_20px_rgb(43_43_43/0.07)]"
           >
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-ivory-deep">
+            <div className="relative aspect-[5/3] w-full overflow-hidden bg-ivory-deep">
               {c.cover && previewUrl(c.cover) ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -132,21 +132,23 @@ function CategorySection({ categories }: { categories: CategoryCard[] }) {
                   className="h-full w-full object-cover"
                 />
               ) : null}
-              <span className="absolute left-3 top-3 rounded-md bg-ink/70 px-2 py-0.5 text-[0.7rem] font-semibold text-ivory backdrop-blur">
+              <span className="absolute left-2 top-2 rounded bg-ink/70 px-1.5 py-0.5 text-[0.65rem] font-semibold text-ivory backdrop-blur">
                 {c.count} product{c.count === 1 ? "" : "s"}
               </span>
             </div>
 
-            <div className="p-4">
-              <p className="font-display text-[1.05rem] text-ink">{c.name}</p>
-              <p className="mt-0.5 text-xs text-ink-soft">/collection/{c.slug}</p>
+            <div className="p-3.5">
+              <p className="font-display text-[0.95rem] leading-tight text-ink">
+                {c.name}
+              </p>
+              <p className="mt-0.5 text-[0.7rem] text-ink-soft">/collection/{c.slug}</p>
 
               {c.thumbs.length > 0 && (
-                <ul className="mt-3 flex gap-1.5">
+                <ul className="mt-2.5 flex gap-1">
                   {c.thumbs.map((t, i) => (
                     <li
                       key={i}
-                      className="h-11 w-9 overflow-hidden rounded-md bg-ivory-deep"
+                      className="h-9 w-7 overflow-hidden rounded bg-ivory-deep"
                     >
                       {previewUrl(t) ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -160,17 +162,17 @@ function CategorySection({ categories }: { categories: CategoryCard[] }) {
                     </li>
                   ))}
                   {c.count > c.thumbs.length && (
-                    <li className="grid h-11 w-9 place-items-center rounded-md bg-ivory-deep text-[0.7rem] font-semibold text-ink-soft">
+                    <li className="grid h-9 w-7 place-items-center rounded bg-ivory-deep text-[0.65rem] font-semibold text-ink-soft">
                       +{c.count - c.thumbs.length}
                     </li>
                   )}
                 </ul>
               )}
 
-              <div className="mt-4 flex items-center gap-3 border-t border-line/60 pt-3">
+              <div className="mt-3 flex items-center gap-3 border-t border-line/60 pt-2.5">
                 <Link
                   href={`/admin/products?category=${c.slug}`}
-                  className="inline-flex items-center gap-1 text-sm font-medium text-wine hover:underline"
+                  className="inline-flex items-center gap-1 text-[0.8rem] font-medium text-wine hover:underline"
                 >
                   View products
                   <span className="h-3.5 w-3.5">
@@ -179,7 +181,7 @@ function CategorySection({ categories }: { categories: CategoryCard[] }) {
                 </Link>
                 <Link
                   href={`/admin/categories/${c._id}`}
-                  className="ml-auto text-sm text-ink-soft hover:text-ink hover:underline"
+                  className="ml-auto text-[0.8rem] text-ink-soft hover:text-ink hover:underline"
                 >
                   Edit
                 </Link>
@@ -421,7 +423,7 @@ export default function Dashboard({
 
   return (
     <>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label="Total products"
           value={stats.products}
