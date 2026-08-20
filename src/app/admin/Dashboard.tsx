@@ -116,44 +116,51 @@ function CategorySection({ categories }: { categories: CategoryCard[] }) {
         </Link>
       </div>
 
-      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+      {/* auto-fit + 1fr: empty tracks collapse, so however many collections
+          there are the row fills edge to edge instead of leaving dead columns.
+          The card is horizontal, which keeps it short no matter how wide the
+          slot gets. */}
+      <div className="grid gap-3 [grid-template-columns:repeat(auto-fit,minmax(19rem,1fr))]">
         {categories.map((c) => (
           <div
             key={c._id}
-            className="overflow-hidden rounded-xl border border-line bg-white transition-shadow hover:shadow-[0_4px_20px_rgb(43_43_43/0.07)]"
+            className="flex gap-3 rounded-xl border border-line bg-white p-3 transition-shadow hover:shadow-[0_4px_20px_rgb(43_43_43/0.07)]"
           >
-            <div className="relative aspect-[5/3] w-full overflow-hidden bg-ivory-deep">
+            <div className="relative h-[6.5rem] w-20 shrink-0 overflow-hidden rounded-lg bg-ivory-deep">
               {c.cover && previewUrl(c.cover) ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
-                  src={previewUrl(c.cover, 600)}
+                  src={previewUrl(c.cover, 240)}
                   alt=""
                   loading="lazy"
                   className="h-full w-full object-cover"
                 />
               ) : null}
-              <span className="absolute left-2 top-2 rounded bg-ink/70 px-1.5 py-0.5 text-[0.65rem] font-semibold text-ivory backdrop-blur">
-                {c.count} product{c.count === 1 ? "" : "s"}
-              </span>
             </div>
 
-            <div className="p-3.5">
-              <p className="font-display text-[0.95rem] leading-tight text-ink">
-                {c.name}
-              </p>
-              <p className="mt-0.5 text-[0.7rem] text-ink-soft">/collection/{c.slug}</p>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="font-display truncate text-[1rem] leading-tight text-ink">
+                    {c.name}
+                  </p>
+                  <p className="mt-0.5 truncate text-[0.7rem] text-ink-soft">
+                    /collection/{c.slug}
+                  </p>
+                </div>
+                <span className="shrink-0 rounded bg-ivory-deep px-1.5 py-0.5 text-[0.65rem] font-semibold tabular-nums text-ink-soft">
+                  {c.count}
+                </span>
+              </div>
 
               {c.thumbs.length > 0 && (
-                <ul className="mt-2.5 flex gap-1">
+                <ul className="mt-2 flex gap-1">
                   {c.thumbs.map((t, i) => (
-                    <li
-                      key={i}
-                      className="h-9 w-7 overflow-hidden rounded bg-ivory-deep"
-                    >
+                    <li key={i} className="h-8 w-6 overflow-hidden rounded bg-ivory-deep">
                       {previewUrl(t) ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={previewUrl(t, 90)}
+                          src={previewUrl(t, 80)}
                           alt=""
                           loading="lazy"
                           className="h-full w-full object-cover"
@@ -162,26 +169,26 @@ function CategorySection({ categories }: { categories: CategoryCard[] }) {
                     </li>
                   ))}
                   {c.count > c.thumbs.length && (
-                    <li className="grid h-9 w-7 place-items-center rounded bg-ivory-deep text-[0.65rem] font-semibold text-ink-soft">
+                    <li className="grid h-8 w-6 place-items-center rounded bg-ivory-deep text-[0.6rem] font-semibold text-ink-soft">
                       +{c.count - c.thumbs.length}
                     </li>
                   )}
                 </ul>
               )}
 
-              <div className="mt-3 flex items-center gap-3 border-t border-line/60 pt-2.5">
+              <div className="mt-auto flex items-center gap-3 pt-2">
                 <Link
                   href={`/admin/products?category=${c.slug}`}
-                  className="inline-flex items-center gap-1 text-[0.8rem] font-medium text-wine hover:underline"
+                  className="inline-flex items-center gap-1 text-[0.78rem] font-medium text-wine hover:underline"
                 >
                   View products
-                  <span className="h-3.5 w-3.5">
+                  <span className="h-3 w-3">
                     <IconArrowRight />
                   </span>
                 </Link>
                 <Link
                   href={`/admin/categories/${c._id}`}
-                  className="ml-auto text-[0.8rem] text-ink-soft hover:text-ink hover:underline"
+                  className="ml-auto text-[0.78rem] text-ink-soft hover:text-ink hover:underline"
                 >
                   Edit
                 </Link>
