@@ -36,9 +36,11 @@ export default function HeroForm({
   nextOrder: number;
 }) {
   const router = useRouter();
-  const [form, setForm] = useState<HeroSlideInput>(
-    initial ?? { ...BLANK, order: nextOrder },
-  );
+  const [form, setForm] = useState<HeroSlideInput>({
+    ...BLANK,
+    order: nextOrder,
+    ...(initial ?? {}),
+  });
   const [dirty, setDirty] = useState(id === null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

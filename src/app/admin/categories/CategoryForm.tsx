@@ -32,7 +32,10 @@ export default function CategoryForm({
   initial: CategoryInput | null;
 }) {
   const router = useRouter();
-  const [form, setForm] = useState<CategoryInput>(initial ?? BLANK);
+  const [form, setForm] = useState<CategoryInput>({
+    ...BLANK,
+    ...(initial ?? {}),
+  });
   const [dirty, setDirty] = useState(id === null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

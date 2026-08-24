@@ -288,19 +288,22 @@ export function StringList({
 }) {
   const [draft, setDraft] = useState("");
   const id = useId();
+  // Never trust the incoming array: a document written before a schema change
+  // can leave this undefined, and one crash here blanks the whole page.
+  const list = Array.isArray(values) ? values : [];
 
   function commit() {
     const v = draft.trim();
-    if (!v || values.includes(v)) return setDraft("");
-    onChange([...values, v]);
+    if (!v || list.includes(v)) return setDraft("");
+    onChange([...list, v]);
     setDraft("");
   }
 
   return (
     <Field label={label} hint={hint} htmlFor={id}>
-      {values.length > 0 && (
+      {list.length > 0 && (
         <ul className="mb-2 flex flex-wrap gap-1.5">
-          {values.map((v, i) => (
+          {list.map((v, i) => (
             <li
               key={`${v}-${i}`}
               className="inline-flex items-center gap-1.5 rounded-md bg-ivory-deep py-1 pl-2.5 pr-1 text-sm text-ink"
@@ -309,7 +312,7 @@ export function StringList({
               <button
                 type="button"
                 aria-label={`Remove ${v}`}
-                onClick={() => onChange(values.filter((_, n) => n !== i))}
+                onClick={() => onChange(list.filter((_, n) => n !== i))}
                 className="grid h-5 w-5 place-items-center rounded text-ink-soft/60 transition-colors hover:bg-ivory-deep hover:text-ink"
               >
                 ×

@@ -52,7 +52,16 @@ export default function ProductForm({
   categories: { slug: CategorySlug; name: string }[];
 }) {
   const router = useRouter();
-  const [form, setForm] = useState<ProductInput>(initial ?? BLANK);
+  /**
+   * Merged over a complete blank rather than used directly: a document stored
+   * before a schema change can be missing fields this form renders, and reading
+   * `undefined.length` in a list input takes the whole page down. Defaults win
+   * only where the document has nothing to say.
+   */
+  const [form, setForm] = useState<ProductInput>({
+    ...BLANK,
+    ...(initial ?? {}),
+  });
   const [dirty, setDirty] = useState(id === null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -98,6 +98,8 @@ export function ImageListField({
 }) {
   const input = useRef<HTMLInputElement>(null);
   const { busy, error, note, upload } = useUploader();
+  // Same guard as StringList: a stored document may predate this field.
+  const list = Array.isArray(values) ? values : [];
 
   async function pick(files: FileList | null) {
     if (!files) return;
@@ -106,26 +108,26 @@ export function ImageListField({
       const ref = await upload(file);
       if (ref) added.push(ref);
     }
-    if (added.length) onChange([...values, ...added]);
+    if (added.length) onChange([...list, ...added]);
     if (input.current) input.current.value = "";
   }
 
   function move(from: number, to: number) {
-    if (to < 0 || to >= values.length) return;
-    const next = [...values];
+    if (to < 0 || to >= list.length) return;
+    const next = [...list];
     const [item] = next.splice(from, 1);
     next.splice(to, 0, item);
     onChange(next);
   }
 
   function patch(i: number, part: Partial<ImageRef>) {
-    onChange(values.map((v, n) => (n === i ? { ...v, ...part } : v)));
+    onChange(list.map((v, n) => (n === i ? { ...v, ...part } : v)));
   }
 
   return (
     <Field label={label} hint={hint}>
       <ul className="space-y-2.5">
-        {values.map((img, i) => (
+        {list.map((img, i) => (
           <li
             key={`${img.id}-${i}`}
             className="flex gap-3 rounded-lg border border-line bg-ivory/70 p-2.5"
@@ -170,7 +172,7 @@ export function ImageListField({
               <Button
                 size="sm"
                 onClick={() => move(i, i + 1)}
-                disabled={i === values.length - 1}
+                disabled={i === list.length - 1}
                 aria-label="Move down"
               >
                 ↓
@@ -178,7 +180,7 @@ export function ImageListField({
               <Button
                 size="sm"
                 variant="danger"
-                onClick={() => onChange(values.filter((_, n) => n !== i))}
+                onClick={() => onChange(list.filter((_, n) => n !== i))}
                 aria-label="Remove image"
               >
                 ×
@@ -200,7 +202,7 @@ export function ImageListField({
         <Button onClick={() => input.current?.click()} disabled={busy}>
           {busy ? "Uploading…" : "Upload photos"}
         </Button>
-        {values.length === 0 && (
+        {list.length === 0 && (
           <span className="text-xs text-ink-soft">
             The first image is used as the cover.
           </span>
