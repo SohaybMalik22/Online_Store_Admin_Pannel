@@ -27,7 +27,6 @@ const BLANK: ProductInput = {
   care: "",
   work: [],
   pieces: "",
-  sizes: ["XS", "S", "M", "L", "XL"],
   colors: [],
   images: [],
   isNew: true,
@@ -195,15 +194,10 @@ export default function ProductForm({
               onChange={(e) => set("care", e.target.value)}
             />
             <StringList
-              label="Work"
-              hint="Embroidery, print, finishing — one per entry."
+              label="Design details"
+              hint="Rendered as the bullet list under Product Details on the storefront."
               values={form.work}
               onChange={(v) => set("work", v)}
-            />
-            <StringList
-              label="Sizes"
-              values={form.sizes}
-              onChange={(v) => set("sizes", v)}
             />
             <ColorList
               values={form.colors}

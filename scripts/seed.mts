@@ -36,7 +36,7 @@ if (!DRY && (!uri || uri.includes("USER:PASSWORD"))) {
 }
 
 const { products, categories } = await import("./seed-data/products.ts");
-const { site, heroSlides, usps, testimonials } = await import(
+const { site, heroSlides, usps, testimonials, productCopy } = await import(
   "./seed-data/site.ts"
 );
 const S = await import("../src/lib/schemas.ts");
@@ -161,7 +161,6 @@ tally(
           care: p.care,
           work: p.work,
           pieces: p.pieces,
-          sizes: p.sizes,
           colors: p.colors,
           images: p.images.map((id, n) =>
             img(id, n === 0 ? p.name : `${p.name} — view ${n + 1}`),
@@ -242,6 +241,11 @@ tally(
         hours: site.hours.map((h) => ({ ...h })),
         socials: site.socials.map((s) => ({ ...s })),
         instagramHandle: site.instagramHandle,
+        productCopy: {
+          disclaimer: productCopy.disclaimer,
+          deliveryTime: [...productCopy.deliveryTime],
+          weCareForYou: [...productCopy.weCareForYou],
+        },
       },
     ),
   ],

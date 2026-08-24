@@ -54,7 +54,6 @@ export const productInput = z.object({
   care: z.string().min(1),
   work: z.array(z.string().min(1)).default([]),
   pieces: z.string().min(1),
-  sizes: z.array(z.string().min(1)).default([]),
   colors: z.array(colorSwatch).default([]),
   images: z.array(imageRef).default([]),
   isNew: z.boolean().default(false),
@@ -136,6 +135,17 @@ export const settingsInput = z.object({
     .array(z.object({ label: z.string().min(1), href: z.string().url() }))
     .default([]),
   instagramHandle: z.string().min(1),
+  /**
+   * Product-page accordion copy. Identical on every piece, so it is edited once
+   * here rather than on all 24 products.
+   */
+  productCopy: z
+    .object({
+      disclaimer: z.string().default(""),
+      deliveryTime: z.array(z.string().min(1)).default([]),
+      weCareForYou: z.array(z.string().min(1)).default([]),
+    })
+    .default({ disclaimer: "", deliveryTime: [], weCareForYou: [] }),
 });
 export type SettingsInput = z.infer<typeof settingsInput>;
 

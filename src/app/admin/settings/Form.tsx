@@ -250,9 +250,89 @@ export default function SettingsForm({ initial }: { initial: SettingsInput }) {
             Add link
           </Button>
         </Card>
+
+        <Card
+          title="Product page sections"
+          description="The accordion under every product. Same wording on all of them."
+        >
+          <div className="space-y-5">
+            <Textarea
+              label="Disclaimer"
+              rows={3}
+              value={form.productCopy.disclaimer}
+              onChange={(e) =>
+                set("productCopy", {
+                  ...form.productCopy,
+                  disclaimer: e.target.value,
+                })
+              }
+            />
+            <ParagraphList
+              label="Delivery Time"
+              hint="Nothing ships — this is about collection and stitching timelines."
+              values={form.productCopy.deliveryTime}
+              onChange={(v) =>
+                set("productCopy", { ...form.productCopy, deliveryTime: v })
+              }
+            />
+            <ParagraphList
+              label="We Care For You"
+              hint="Alterations, repairs, anything you promise the customer."
+              values={form.productCopy.weCareForYou}
+              onChange={(v) =>
+                set("productCopy", { ...form.productCopy, weCareForYou: v })
+              }
+            />
+          </div>
+        </Card>
       </div>
 
       <SaveBar dirty={dirty} busy={busy} error={error} notice={notice} onSave={submit} />
     </>
+  );
+}
+
+/** A list of paragraphs — each entry renders as its own <p> on the storefront. */
+function ParagraphList({
+  label,
+  hint,
+  values,
+  onChange,
+}: {
+  label: string;
+  hint: string;
+  values: string[];
+  onChange: (v: string[]) => void;
+}) {
+  return (
+    <div>
+      <p className="text-[0.8rem] font-medium text-ink">{label}</p>
+      <p className="mt-0.5 text-xs text-ink-soft">{hint}</p>
+      <ul className="mt-1.5 space-y-2">
+        {values.map((v, i) => (
+          <li key={i} className="flex gap-2">
+            <textarea
+              rows={2}
+              value={v}
+              onChange={(e) =>
+                onChange(values.map((x, n) => (n === i ? e.target.value : x)))
+              }
+              className="min-w-0 flex-1 resize-y rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
+            />
+            <Button
+              size="sm"
+              variant="danger"
+              onClick={() => onChange(values.filter((_, n) => n !== i))}
+              aria-label="Remove paragraph"
+            >
+              ×
+            </Button>
+          </li>
+        ))}
+      </ul>
+      <Button size="sm" className="mt-2" onClick={() => onChange([...values, ""])}>
+        Add paragraph
+      </Button>
+    </div>
   );
 }

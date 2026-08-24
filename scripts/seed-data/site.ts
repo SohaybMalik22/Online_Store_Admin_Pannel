@@ -118,3 +118,22 @@ export const testimonials = [
     detail: "Party Wear",
   },
 ];
+
+/**
+ * Copy shown in the product-page accordion. The same for every piece, so it
+ * lives here rather than being repeated on all 24 products.
+ */
+export const productCopy = {
+  disclaimer:
+    "Colour may vary slightly from what you see here — photographic lighting and your own screen both shift a shade. The piece on the rack is the truth; come and see it in daylight before you decide.",
+  deliveryTime: [
+    "Ready pieces can be collected from the boutique the same day you choose them.",
+    "Anything cut to your measurements is fitted over three appointments and takes two to three weeks. Bridals are booked six to eight weeks ahead, longer in wedding season.",
+    "Nothing is shipped — every piece is handed over at the studio so we can check the fall on you one last time.",
+  ],
+  weCareForYou: [
+    "First alteration is always on us. If a piece does not sit right, it goes back on the table until it does.",
+    "Bring in a dupatta or a panel you already own and we will work it into a new piece.",
+    "Every hem, bead and dori is set by hand in our own studio — if a thread ever gives, bring it back and we will mend it.",
+  ],
+} as const;

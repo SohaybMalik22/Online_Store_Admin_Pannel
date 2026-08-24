@@ -18,7 +18,6 @@ export type Product = {
   care: string;
   work: string[];
   pieces: string;
-  sizes: string[];
   colors: { name: string; hex: string }[];
   images: string[];
   isNew?: boolean;
@@ -70,7 +69,6 @@ export const categoryBySlug = Object.fromEntries(
   categories.map((c) => [c.slug, c]),
 ) as Record<CategorySlug, (typeof categories)[number]>;
 
-const S = ["XS", "S", "M", "L", "XL"];
 
 export const products: Product[] = [
   // ---------------------------------------------------------------- FORMAL
@@ -85,7 +83,6 @@ export const products: Product[] = [
     care: "Dry clean, or gentle cold hand wash. Cool iron on the reverse.",
     work: ["Resham thread", "Front panel embroidery", "Side slits"],
     pieces: "Three piece — kameez, shalwar, dupatta",
-    sizes: [...S, "Unstitched"],
     colors: [
       { name: "Ink Black", hex: "#26262b" },
       { name: "Deep Olive", hex: "#4e5340" },
@@ -105,7 +102,6 @@ export const products: Product[] = [
     care: "Machine wash cold, separately for the first two washes.",
     work: ["Digital print", "Embroidered neckline", "Printed dupatta"],
     pieces: "Three piece — shirt, trouser, dupatta",
-    sizes: [...S, "Unstitched"],
     colors: [
       { name: "Marigold", hex: "#dfa03c" },
       { name: "Coral", hex: "#e0836f" },
@@ -123,7 +119,6 @@ export const products: Product[] = [
     care: "Dry clean only.",
     work: ["Kora & dabka border", "Sheer sleeve", "Full lining"],
     pieces: "Three piece — shirt, inner, dupatta",
-    sizes: S,
     colors: [
       { name: "Bottle Green", hex: "#2f4a3a" },
       { name: "Wine", hex: "#6b1c34" },
@@ -142,7 +137,6 @@ export const products: Product[] = [
     care: "Hand wash cold. Dry flat in shade.",
     work: ["Chikankari", "Scalloped hem", "Cotton slip included"],
     pieces: "Two piece — kurta, slip",
-    sizes: S,
     colors: [
       { name: "Pearl White", hex: "#eee9df" },
       { name: "Stone Grey", hex: "#b6b2aa" },
@@ -161,7 +155,6 @@ export const products: Product[] = [
     care: "Dry clean recommended.",
     work: ["Angrakha crossover", "Tilla work", "Self tie"],
     pieces: "Three piece — angrakha, shalwar, dupatta",
-    sizes: S,
     colors: [
       { name: "Powder Blue", hex: "#a9c3d6" },
       { name: "Ivory", hex: "#efe7d9" },
@@ -179,7 +172,6 @@ export const products: Product[] = [
     care: "Dry clean only.",
     work: ["Banded collar", "Tilla border", "Concealed placket"],
     pieces: "Three piece — kameez, shalwar, dupatta",
-    sizes: S,
     colors: [
       { name: "Deep Red", hex: "#8a2230" },
       { name: "Rust", hex: "#a75a34" },
@@ -198,7 +190,6 @@ export const products: Product[] = [
     care: "Dry clean only.",
     work: ["Woven jacquard", "Unembellished", "Straight trouser"],
     pieces: "Two piece — shirt, trouser",
-    sizes: S,
     colors: [
       { name: "Silver Grey", hex: "#b8bbbd" },
       { name: "Dove", hex: "#cfc9c0" },
@@ -216,7 +207,6 @@ export const products: Product[] = [
     care: "Machine wash cold. Colours settle after the first wash.",
     work: ["Hand block print", "Side pockets", "Loose fit"],
     pieces: "Two piece — kurta, trouser",
-    sizes: [...S, "Unstitched"],
     colors: [
       { name: "Aubergine", hex: "#4a3a55" },
       { name: "Indigo", hex: "#39456b" },
@@ -236,7 +226,6 @@ export const products: Product[] = [
     care: "Dry clean only. Never press directly on the pile.",
     work: ["Mukaish scatter", "Dabka neckline", "Velvet dupatta"],
     pieces: "Three piece — shirt, trouser, dupatta",
-    sizes: S,
     colors: [
       { name: "True Black", hex: "#1c1c1f" },
       { name: "Deep Wine", hex: "#5f1a30" },
@@ -256,7 +245,6 @@ export const products: Product[] = [
     care: "Dry clean only. Store hanging, covered.",
     work: ["Hand-set sequins", "Full sleeve", "Lined slip"],
     pieces: "Two piece — gown, slip",
-    sizes: S,
     colors: [
       { name: "Champagne", hex: "#ded0b0" },
       { name: "Dusty Rose", hex: "#d3a6ab" },
@@ -275,7 +263,6 @@ export const products: Product[] = [
     care: "Dry clean only. Store flat.",
     work: ["All-over sequin", "Edge-to-edge lining", "Invisible zip"],
     pieces: "One piece",
-    sizes: S,
     colors: [
       { name: "Onyx", hex: "#232326" },
       { name: "Gunmetal", hex: "#5d5f66" },
@@ -293,7 +280,6 @@ export const products: Product[] = [
     care: "Dry clean only.",
     work: ["Gota kinari", "Embroidered neckline", "Full-width dupatta"],
     pieces: "Three piece — shirt, trouser, dupatta",
-    sizes: S,
     colors: [
       { name: "Midnight Navy", hex: "#232a45" },
       { name: "Charcoal", hex: "#3b3b3f" },
@@ -312,7 +298,6 @@ export const products: Product[] = [
     care: "Dry clean only.",
     work: ["Tone-on-tone thread", "Detachable cape", "Two piece"],
     pieces: "Two piece — inner, cape",
-    sizes: S,
     colors: [
       { name: "Sage", hex: "#9aa88c" },
       { name: "Lilac", hex: "#c6b3cd" },
@@ -330,7 +315,6 @@ export const products: Product[] = [
     care: "Dry clean only.",
     work: ["Woven jamawar", "Banded collar", "Silk trouser"],
     pieces: "Two piece — kurta, trouser",
-    sizes: S,
     colors: [
       { name: "Crimson", hex: "#8e2130" },
       { name: "Royal Blue", hex: "#26407a" },
@@ -348,7 +332,6 @@ export const products: Product[] = [
     care: "Dry clean only. Store hanging.",
     work: ["Wide-panel skirt", "Fitted blouse", "Cancan underskirt"],
     pieces: "Three piece — lehenga, blouse, dupatta",
-    sizes: S,
     colors: [
       { name: "Deep Red", hex: "#8c1f2c" },
       { name: "Emerald", hex: "#1f5347" },
@@ -366,7 +349,6 @@ export const products: Product[] = [
     care: "Dry clean only.",
     work: ["Hand pearl work", "Crystal cuffs", "Silk slip"],
     pieces: "Three piece — kurta, slip, dupatta",
-    sizes: S,
     colors: [
       { name: "Rose Pink", hex: "#d98f96" },
       { name: "Blush", hex: "#e9c5c8" },
@@ -386,7 +368,6 @@ export const products: Product[] = [
     care: "Specialist dry clean only. Store flat, wrapped in muslin.",
     work: ["Hand zardozi", "Dabka & naqshi", "Kiran-finished dupatta"],
     pieces: "Three piece — lehenga, choli, dupatta",
-    sizes: S,
     colors: [
       { name: "Deep Maroon", hex: "#6a172f" },
       { name: "Antique Gold", hex: "#b18d4c" },
@@ -405,7 +386,6 @@ export const products: Product[] = [
     care: "Specialist dry clean only.",
     work: ["Old-gold dabka", "Sheesha accents", "Scalloped dupatta"],
     pieces: "Three piece — lehenga, choli, dupatta",
-    sizes: S,
     colors: [
       { name: "Ivory", hex: "#eee5d4" },
       { name: "Champagne", hex: "#ddc9a2" },
@@ -425,7 +405,6 @@ export const products: Product[] = [
     care: "Specialist dry clean only.",
     work: ["Gota kinari", "Resham floral", "Full-flare skirt"],
     pieces: "Three piece — lehenga, choli, dupatta",
-    sizes: S,
     colors: [
       { name: "Blush Pink", hex: "#e5b7bd" },
       { name: "Rose Gold", hex: "#d7a58e" },
@@ -443,7 +422,6 @@ export const products: Product[] = [
     care: "Dry clean only.",
     work: ["Sheesha mirror work", "Resham thread", "Loose cut"],
     pieces: "Three piece — kurta, gharara, dupatta",
-    sizes: S,
     colors: [
       { name: "Marigold", hex: "#d9863a" },
       { name: "Parrot Green", hex: "#3f7a4a" },
@@ -461,7 +439,6 @@ export const products: Product[] = [
     care: "Specialist dry clean only. Store flat.",
     work: ["Hand-pieced knee joint", "Farshi dupatta", "Velvet kurti"],
     pieces: "Three piece — gharara, kurti, dupatta",
-    sizes: S,
     colors: [
       { name: "Deep Maroon", hex: "#5f1626" },
       { name: "Gold", hex: "#b5903f" },
@@ -479,7 +456,6 @@ export const products: Product[] = [
     care: "Specialist dry clean only.",
     work: ["Boned choli", "Tonal beadwork", "Trailing dupatta"],
     pieces: "Three piece — lehenga, choli, dupatta",
-    sizes: S,
     colors: [
       { name: "Fuchsia", hex: "#a83b64" },
       { name: "Deep Maroon", hex: "#65182c" },
@@ -497,7 +473,6 @@ export const products: Product[] = [
     care: "Specialist dry clean only. Store flat, wrapped in muslin.",
     work: ["Full zardozi", "Naqshi & sitara", "Six-panel skirt"],
     pieces: "Three piece — lehenga, choli, dupatta",
-    sizes: S,
     colors: [
       { name: "Barat Red", hex: "#8f1a24" },
       { name: "Deep Maroon", hex: "#68162a" },
@@ -516,7 +491,6 @@ export const products: Product[] = [
     care: "Specialist dry clean only.",
     work: ["Kora & dabka", "Naqshi", "Hemmed to height"],
     pieces: "Three piece — lehenga, choli, dupatta",
-    sizes: S,
     colors: [
       { name: "Deep Maroon", hex: "#621a2e" },
       { name: "Antique Gold", hex: "#a98a4d" },
@@ -565,10 +539,9 @@ export function related(product: Product, limit = 4) {
 export function facetsFor(category: CategorySlug) {
   const items = byCategory(category);
   const fabrics = [...new Set(items.map((p) => p.fabric))].sort();
-  const sizes = [...new Set(items.flatMap((p) => p.sizes))];
   const colors = [
     ...new Map(items.flatMap((p) => p.colors).map((c) => [c.name, c])).values(),
   ].sort((a, b) => a.name.localeCompare(b.name));
   const work = [...new Set(items.flatMap((p) => p.work))].sort();
-  return { fabrics, sizes, colors, work };
+  return { fabrics, colors, work };
 }
