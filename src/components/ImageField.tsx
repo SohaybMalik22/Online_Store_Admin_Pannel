@@ -7,6 +7,12 @@ import { Button, Field } from "./ui";
 
 type UploadState = { busy: boolean; error: string | null; note: string | null };
 
+/**
+ * Uploads straight from the browser to Cloudinary using a signature fetched
+ * from our own API. The file never touches the deployment, which is what makes
+ * multi-megabyte phone photos work at all — a Vercel function rejects bodies
+ * over 4.5MB and times out long before a large upload finishes.
+ */
 function useUploader() {
   const [state, setState] = useState<UploadState>({
     busy: false,
@@ -16,25 +22,44 @@ function useUploader() {
 
   async function upload(file: File): Promise<ImageRef | null> {
     setState({ busy: true, error: null, note: null });
+
+    const fail = (error: string) => {
+      setState({ busy: false, error, note: null });
+      return null;
+    };
+
     try {
+      const signRes = await fetch("/api/upload/sign", { method: "POST" });
+      const sign = await signRes.json();
+      if (!signRes.ok) return fail(sign.error ?? "Could not authorise the upload");
+
       const body = new FormData();
       body.append("file", file);
-      const res = await fetch("/api/upload", { method: "POST", body });
+      body.append("api_key", sign.apiKey);
+      body.append("timestamp", String(sign.timestamp));
+      body.append("signature", sign.signature);
+      body.append("folder", sign.folder);
+
+      const res = await fetch(
+        `https://api.cloudinary.com/v1_1/${sign.cloudName}/image/upload`,
+        { method: "POST", body },
+      );
       const data = await res.json();
+
       if (!res.ok) {
-        setState({ busy: false, error: data.error ?? "Upload failed", note: null });
-        return null;
+        // Cloudinary is specific about why it refused — pass that through
+        // rather than flattening it to "upload failed".
+        return fail(data?.error?.message ?? `Cloudinary refused the upload (${res.status})`);
       }
-      setState({ busy: false, error: null, note: data.note ?? null });
+
+      setState({ busy: false, error: null, note: null });
       return {
-        id: data.id,
+        id: data.public_id as string,
         alt: file.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " "),
         position: "50% 50%",
-        ...(data.sourceId ? { sourceId: data.sourceId } : {}),
       };
     } catch {
-      setState({ busy: false, error: "Network error during upload", note: null });
-      return null;
+      return fail("Network error during upload");
     }
   }
 
