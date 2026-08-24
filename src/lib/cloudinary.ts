@@ -8,9 +8,20 @@ function configure() {
   const api_key = process.env.CLOUDINARY_API_KEY;
   const api_secret = process.env.CLOUDINARY_API_SECRET;
   if (!cloud_name || !api_key || !api_secret) {
+    // Name the ones actually missing, and point at the right place to set them:
+    // there is no .env.local on a deployment.
+    const missing = [
+      !cloud_name && "CLOUDINARY_CLOUD_NAME",
+      !api_key && "CLOUDINARY_API_KEY",
+      !api_secret && "CLOUDINARY_API_SECRET",
+    ].filter(Boolean);
+    const where =
+      process.env.VERCEL === "1"
+        ? "the Vercel project's Environment Variables (then redeploy)"
+        : ".env.local";
     throw new Error(
-      "Cloudinary is not configured — set CLOUDINARY_CLOUD_NAME, " +
-        "CLOUDINARY_API_KEY and CLOUDINARY_API_SECRET in .env.local",
+      `Cloudinary is not configured — ${missing.join(", ")} ` +
+        `${missing.length === 1 ? "is" : "are"} not set in ${where}`,
     );
   }
   cloudinary.config({ cloud_name, api_key, api_secret, secure: true });
